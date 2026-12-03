@@ -1,7 +1,5 @@
 # @albertolicea00's Portfolio Retro
 
-[![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white)](https://vercel.com/)
-
 Personal portfolio built like it's 1999: one plain **HTML** page, a few lines of **CSS**, white background, Times New Roman, blue links and bordered tables. No framework, no build step, no web fonts.
 
 [![DuckDuckGo](https://img.shields.io/badge/DuckDuckGo-FF6600?logo=duckduckgo&logoColor=white)](https://duckduckgo.com/?q=albertolicea00)
@@ -14,7 +12,7 @@ Personal portfolio built like it's 1999: one plain **HTML** page, a few lines of
 
 ## 📼 Why Retro?
 
-This is the **current** version of my portfolio. It replaces the modern one, which is kept as the previous version.
+This is the **current** version of my portfolio, live at https://albertolicea00.vercel.app/. It replaces the modern one ([albertolicea00/portfolio](https://github.com/albertolicea00/portfolio)), which is kept as the previous version at https://albertolicea00-v1.vercel.app/.
 
 The big problem with UX today has nothing to do with AI: we've reached a point where the standards are so settled that every website follows the same rules and looks the same. Around 2010 every page was unique. Ugly, sure, but unique. Same with apps: Winamp skins, media player themes, everyone had their own look.
 
