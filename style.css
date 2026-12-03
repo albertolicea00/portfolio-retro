@@ -1,0 +1,44 @@
+/* Plain 90s look: white page, Times, default link colors. Keep it raw. */
+
+body {
+  background: #ffffff;
+  color: #000000;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 16px;
+  max-width: 760px;
+  margin: 8px auto;
+  padding: 0 8px;
+}
+
+a:link { color: #0000ee; }
+a:visited { color: #551a8b; }
+a:active { color: #ff0000; }
+
+h1, h2 { font-weight: bold; }
+
+
+hr { margin: 16px 0; }
+
+img { max-width: 100%; height: auto; }
+
+dd { margin-bottom: 8px; }
+
+/* Spam trap: hidden from humans, bots fill it in */
+.honeypot { display: none; }
+
+.cf-turnstile { margin: 8px 0; }
+
+/* Keep the form inside narrow screens */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Titles inside table cells read like bold text, not big headings */
+td h3 {
+  font-size: 1em;
+  margin: 0 0 4px;
+}
