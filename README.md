@@ -12,7 +12,7 @@ Personal portfolio built like it's 1999: one plain **HTML** page, a few lines of
 
 ## 📼 Why Retro?
 
-This is the **current** version of my portfolio, live at https://albertolicea00.vercel.app/. It replaces the modern one ([albertolicea00/portfolio](https://github.com/albertolicea00/portfolio)), which is kept as the previous version at https://albertolicea00-v1.vercel.app/. [See how it looked](https://github.com/albertolicea00/portfolio/blob/main/docs/screenshot-v1.jpg).
+This is the **current** version of my portfolio, live at https://albertolicea00.vercel.app/. It replaces the modern one ([albertolicea00/portfolio](https://github.com/albertolicea00/portfolio)), which is kept as the previous version at https://albertolicea00-v1.vercel.app/. [See how it looked](https://github.com/albertolicea00/portfolio#-how-it-looked).
 
 The big problem with UX today has nothing to do with AI: we've reached a point where the standards are so settled that every website follows the same rules and looks the same. Around 2010 every page was unique. Ugly, sure, but unique. Same with apps: Winamp skins, media player themes, everyone had their own look.
 
