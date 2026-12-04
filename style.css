@@ -89,3 +89,6 @@ td h3 {
   border-bottom: 1px solid var(--border);
 }
 .popup p { margin: 12px; }
+
+/* Waving hand inside the h1 sits on the text line */
+h1 .wave { vertical-align: middle; }
