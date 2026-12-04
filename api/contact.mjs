@@ -1,7 +1,7 @@
 // Contact endpoint for the retro site.
-// processRequest is copied from portfolio-web/api/contact.mjs; keep both in sync.
-// Unlike the main site, this receives a plain HTML form POST (no JavaScript)
-// and answers with a plain HTML page.
+// processRequest comes from the archived modern portfolio (albertolicea00/portfolio-until2026).
+// Unlike the main site, this receives a url-encoded form POST. It answers with
+// JSON when contact.js asks for it, and with a plain HTML page otherwise.
 
 export async function processRequest(payload, env) {
     const { name, email, phone, message, website, turnstileResponse } = payload;
@@ -109,7 +109,7 @@ ${message}
 }
 
 // ------------------------------------------------------------------
-// VERCEL HANDLER (plain form POST -> HTML page)
+// VERCEL HANDLER (form POST -> JSON for the popup, HTML page without JS)
 // ------------------------------------------------------------------
 function escapeHtml(value) {
     return String(value)
@@ -156,11 +156,17 @@ export default async function (req, res) {
     };
 
     const result = await processRequest(payload, process.env);
-    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    const ok = result.status === 200;
+    const title = ok ? 'Thank You!' : 'Oops!';
+    const text = ok
+        ? "Your message was sent. I'll get back to you soon."
+        : (result.body?.error || 'Something went wrong. Please try again.');
 
-    if (result.status === 200) {
-        return res.status(200).send(renderPage('Thank You!', "Your message was sent. I'll get back to you soon."));
+    // contact.js asks for JSON to show the answer in a popup; plain form posts get a page
+    if ((req.headers.accept || '').includes('application/json')) {
+        return res.status(result.status).json({ success: ok, title, message: text });
     }
-    const text = result.body?.error || 'Something went wrong. Please try again.';
-    return res.status(result.status).send(renderPage('Oops!', text));
+
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    return res.status(result.status).send(renderPage(title, text));
 }

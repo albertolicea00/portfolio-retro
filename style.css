@@ -1,8 +1,30 @@
-/* Plain 90s look: white page, Times, default link colors. Keep it raw. */
+/* Plain 90s look: white page, Times, classic link colors. Keep it raw. */
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --text: #000000;
+  --link: #0000ee;
+  --visited: #551a8b;
+  --border: #808080;
+}
+
+/* Dark mode, disabled for now. To enable it: uncomment this block, set
+   color-scheme to "light dark" above and in the <meta name="color-scheme">,
+   and set data-theme="auto" on the Turnstile widget in index.html.
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --text: #e0e0e0;
+    --link: #00ccff;
+    --visited: #cc99ff;
+  }
+}
+*/
 
 body {
-  background: #ffffff;
-  color: #000000;
+  background: var(--bg);
+  color: var(--text);
   font-family: "Times New Roman", Times, serif;
   font-size: 16px;
   max-width: 760px;
@@ -10,9 +32,15 @@ body {
   padding: 0 8px;
 }
 
-a:link { color: #0000ee; }
-a:visited { color: #551a8b; }
-a:active { color: #ff0000; }
+a:link { color: var(--link); }
+a:visited { color: var(--visited); }
+a:active { color: #ff3333; }
+
+table, th, td { border-color: var(--border); }
+
+hr { border: 0; border-top: 1px solid var(--border); }
+
+img[border] { border-color: var(--border); }
 
 h1, h2 { font-weight: bold; }
 
@@ -42,3 +70,22 @@ td h3 {
   font-size: 1em;
   margin: 0 0 4px;
 }
+
+/* Contact popup: same look as the page's tables */
+.popup {
+  width: 360px;
+  max-width: calc(100% - 32px);
+  padding: 0 0 12px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Times New Roman", Times, serif;
+  border: 1px solid var(--border);
+}
+.popup::backdrop { background: rgba(0, 0, 0, 0.5); }
+.popup-title {
+  padding: 6px;
+  font-weight: bold;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+.popup p { margin: 12px; }

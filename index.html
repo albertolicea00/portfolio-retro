@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <script type="text/javascript">
   (function(c,l,a,r,i,t,y){
     c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -288,7 +290,7 @@
   Interested in collaborating or hiring me for your next project?
   Drop me a message and I'll get back to you as soon as possible.
 </p>
-<form action="/api/contact" method="post">
+<form id="contact-form" action="/api/contact" method="post">
   <table border="0" cellpadding="4" cellspacing="0">
     <tr>
       <td align="right"><label for="name">Name:*</label></td>
@@ -346,13 +348,20 @@
 <center>
   <p>
     <small>
-      &copy; Alberto Licea (@albertolicea00)<br>
-      This page is best viewed with Netscape Navigator at 800x600.<br>
+      Made without vibes by @albertolicea00<br>
+      Tested on my coffee maker, but got HTTP 418.<br>
     </small>
   </p>
 </center>
 </footer>
 
+<dialog id="contact-dialog" class="popup" aria-labelledby="contact-dialog-title" aria-describedby="contact-dialog-text">
+  <div id="contact-dialog-title" class="popup-title">Message</div>
+  <p id="contact-dialog-text"></p>
+  <center><button type="button" class="popup-ok" data-close>OK</button></center>
+</dialog>
+
 <script src="console.js" defer></script>
+<script src="contact.js" defer></script>
 </body>
 </html>
