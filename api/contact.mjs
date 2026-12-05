@@ -13,30 +13,31 @@ export async function processRequest(payload, env) {
     }
 
     // Cloudflare Turnstile verification
-    if (!turnstileResponse) {
-        return { status: 400, body: { error: 'Please complete the security verification before submitting.' } };
-    }
-
-    try {
-        const secret = env.TURNSTILE_SECRET_KEY;
-        const turnstileVerify = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-            method: 'POST',
-            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-            body: new URLSearchParams({
-                secret: secret,
-                response: turnstileResponse,
-            }),
-        });
-
-        const turnstileData = await turnstileVerify.json();
-        if (!turnstileData.success) {
-            console.error('Turnstile verification failed:', turnstileData);
-            return { status: 400, body: { error: 'Security verification failed. Please try again.' } };
-        }
-    } catch (err) {
-        console.error('Error verifying Turnstile:', err);
-        return { status: 500, body: { error: 'Failed to verify security challenge' } };
-    }
+    // Disabled for now (spam test). Re-enable with the widget in index.html and the token check in contact.js.
+    // if (!turnstileResponse) {
+    //     return { status: 400, body: { error: 'Please complete the security verification before submitting.' } };
+    // }
+    //
+    // try {
+    //     const secret = env.TURNSTILE_SECRET_KEY;
+    //     const turnstileVerify = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    //         method: 'POST',
+    //         headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+    //         body: new URLSearchParams({
+    //             secret: secret,
+    //             response: turnstileResponse,
+    //         }),
+    //     });
+    //
+    //     const turnstileData = await turnstileVerify.json();
+    //     if (!turnstileData.success) {
+    //         console.error('Turnstile verification failed:', turnstileData);
+    //         return { status: 400, body: { error: 'Security verification failed. Please try again.' } };
+    //     }
+    // } catch (err) {
+    //     console.error('Error verifying Turnstile:', err);
+    //     return { status: 500, body: { error: 'Failed to verify security challenge' } };
+    // }
 
     // Form fields validations 
     if (!name || (!email && !phone) || !message) {

@@ -21,15 +21,16 @@
     form.addEventListener('submit', function (event) {
         event.preventDefault();
 
+        // Turnstile disabled for now (spam test). Re-enable with the widget in index.html.
         // No Turnstile token: the check is unfinished, failed or was blocked by Cloudflare
-        var token = form.querySelector('input[name="cf-turnstile-response"]');
-        if (!token || !token.value) {
-            showDialog('Security Check',
-                'The Cloudflare security check above has not passed yet. Wait for it to finish ' +
-                'or tick the box. If it shows an error, reload the page; an ad blocker, VPN or ' +
-                'strict privacy settings can make Cloudflare block it.');
-            return;
-        }
+        // var token = form.querySelector('input[name="cf-turnstile-response"]');
+        // if (!token || !token.value) {
+        //     showDialog('Security Check',
+        //         'The Cloudflare security check above has not passed yet. Wait for it to finish ' +
+        //         'or tick the box. If it shows an error, reload the page; an ad blocker, VPN or ' +
+        //         'strict privacy settings can make Cloudflare block it.');
+        //     return;
+        // }
 
         submitBtn.disabled = true;
         submitBtn.value = 'Sending...';

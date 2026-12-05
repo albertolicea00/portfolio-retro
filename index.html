@@ -49,7 +49,10 @@
 <link rel="canonical" href="https://albertolicea00.vercel.app/">
 <link rel="icon" type="image/png" href="img/avatar.png">
 <link rel="stylesheet" href="style.css">
+<!-- Turnstile disabled for now (spam test). Re-enable together with the widget below,
+     the token check in contact.js and the verification in api/contact.mjs.
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+-->
 </head>
 <body>
 <div hidden data-ai-crawler-note="true">
@@ -322,7 +325,9 @@ what really counts is the engineering behind it and good practices.</i></p>
       <td></td>
       <td>
         <small>* Required. Please leave an email or a phone number (with country code, e.g. +1).</small>
+        <!-- Turnstile disabled for now (see the note in <head>)
         <div class="cf-turnstile" data-sitekey="0x4AAAAAADbXNHnJ90i7PDY3" data-theme="light"></div>
+        -->
         <input type="submit" value="Send Message">
         <input type="reset" value="Clear">
       </td>
